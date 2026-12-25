@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#18214A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
-<title>명리 나침반 · 세계 운명학 — 통합판 v6.1</title>
+<title>명리 나침반 · 세계 운명학 — 통합판 v6.2</title>
 <style>
 :root{--ink:#1d2433;--paper:#f7f3ea;--card:#fffdf8;--line:#e6dfcf;--muted:#7b7465;--gold:#b8892e;
 --c0:#2f8f5b;--c1:#d9483b;--c2:#c08a1e;--c3:#7d8794;--c4:#2b4c7e}
@@ -771,7 +771,7 @@ details#moreAboutMe{border-radius:6px!important}
    <button type="button" class="btn full gift-open" id="giftOpen">🎁 HTML 병풍 파일 만들기</button>
   <p class="hint">인쇄 화면에서 ‘PDF로 저장’을 고르면 PDF로 남길 수 있어요. 다른 사람에게 보낼 때는 위 ‘운세 보내기’를 이용하세요. 화면이나 보고서를 다른 사람에게 보낼 때는 생년월일과 사적인 질문을 가려 주세요.</p>
  </div>
- <p class="foot">명리 나침반 v6.1 통합판 · 만세력 계산: lunar-javascript(절기 천문 계산) · 한국 표준시·서머타임: 한국 시간대 전환표(IANA 자료 기반)<br>해석은 전통 명리의 상징 체계이며, 중요한 결정은 현실 정보와 전문가 판단을 우선하세요.</p>
+ <p class="foot">명리 나침반 v6.2 통합판 · 만세력 계산: lunar-javascript(절기 천문 계산) · 한국 표준시·서머타임: 한국 시간대 전환표(IANA 자료 기반)<br>해석은 전통 명리의 상징 체계이며, 중요한 결정은 현실 정보와 전문가 판단을 우선하세요.</p>
 </div>
 </main>
 <div id="reportPrint" aria-hidden="true"></div>
@@ -1622,9 +1622,9 @@ if (typeof module !== 'undefined') module.exports = TX;
     else if(/현재 대운|전반 5년|후반 5년|직전 대운|다음 대운/.test(t)){result='약 10년의 긴 구간을 나누어 설명한 전통적 해석이에요. 5년 뒤에 정해진 일이 생긴다는 뜻은 아니에요.';task='앞으로 몇 년 동안 배우고 싶은 것을 생각해 보세요.';}
     else if(/오행|기운|십성|강약|용신|격국|지장간|공망/.test(t)){result='태어난 날짜를 옛날의 다섯 가지 자연 상징과 여러 관계 이름으로 풀이한 내용이에요.';task='계산된 숫자나 이름이 나의 능력이나 성격 점수는 아니라는 점을 기억하세요.';}
     else if(/핵심|성향|요약/.test(t)){result='위 문장은 여러 전통적 상징을 한 번에 짧게 모은 말이에요. 나를 단정하는 정답은 아니에요.';task='내 경험과 맞는 부분에는 표시하고, 다른 부분은 그대로 남겨 두세요.';}
-    else if(ss){result='‘'+ss+'’'+jp(ss,'은')+' '+CHILD_SS[ss][0]+'이에요.';task=CHILD_SS[ss][1];}
+    else if(ss){result='‘'+ss+'’'+jp(ss,'은')+' '+CHILD_SS[ss][0]+(jp(CHILD_SS[ss][0],'이')==='이'?'이에요.':'예요.');task=CHILD_SS[ss][1];}
     else {result='위 내용은 사주 글자들 사이의 관계를 옛날 방식으로 풀이한 말이에요. 실제로 일어날 일을 정해 주지는 않아요.';task='내 생활에서 비슷했던 일과 달랐던 일을 한 가지씩 떠올려 보세요.';}
-    terms.forEach(function(term){if(t!==term)result+=' ‘'+term+'’'+jp(term,'은')+' '+CHILD_WORDS[term]+'이에요.';});
+    terms.forEach(function(term){if(t!==term)result+=' ‘'+term+'’'+jp(term,'은')+' '+CHILD_WORDS[term]+(jp(CHILD_WORDS[term],'이')==='이'?'이에요.':'예요.');});
     var tag=Object.keys(CHILD_TAG).find(function(k){return v.indexOf(k)>=0;});
     if(tag && /년|운|대운|구간/.test(scope+' '+t))result+=' '+CHILD_TAG[tag];
     return [result,task,caution];
@@ -2348,7 +2348,7 @@ if (typeof module !== 'undefined') module.exports = TX;
 
   document.addEventListener('click',function(e){var sb=e.target.closest('[data-story]');if(sb){state.storyStep=+sb.dataset.story;refreshFortune();return;}if(e.target.closest('#shareLuck,#shareLuckMain')){return;}var back=e.target.closest('#backToMenu');if(back){var dest=$('#fortuneMenu');if(dest)dest.scrollIntoView({behavior:'smooth',block:'start'});return;}var b=e.target.closest('.mt[data-m]');if(b){state.menu=b.dataset.m;if(state.menu==='next')state.storyStep=0;if(state.menu==='today')state.dayOff=0;refreshFortune();var el=$('#fortuneView');if(el){var top=el.getBoundingClientRect().top+window.scrollY-110;window.scrollTo({top:top,behavior:'smooth'});}return;}var o=e.target.closest('.fv-day button[data-o]');if(o){state.dayOff=+o.dataset.o;refreshFortune();}});
   function friendHtml(e,size){return '<span class="fr f'+e+'"'+(size?' style="--s:'+size+'px"':'')+' aria-hidden="true"><i class="tp"></i><i class="bd"></i><i class="ck"></i><i class="fc"></i></span>';}
-  function condLine(){var i=state.inp,c=state.r.calc||{},tk=i.timeKind||(i.timeKnown?'exact':'unknown');var tt=tk==='exact'?p2(i.h)+':'+p2(i.mi):tk==='branch'?(['새벽 0~1시','새벽 1~3시','새벽 3~5시','오전 5~7시','오전 7~9시','오전 9~11시','오전 11~오후 1시','오후 1~3시','오후 3~5시','오후 5~7시','오후 7~9시','오후 9~11시','밤 11시~자정'][i.branch]||'시간대'):'시간 모름'+(i.pick?'(후보 선택)':'');return esc((i.gender==='M'?'남성':i.gender==='F'?'여성':'성별 없음')+' · '+(i.cal==='solar'?'양력':i.cal==='lunar'?'음력':'음력 윤달')+' '+i.y+'.'+i.m+'.'+i.d+' · '+tt+' · '+((c.mode||i.timeMode)==='std'?'표준시':(c.mode||i.timeMode)==='mean'?'지역 보정':'진태양시')+(i.noCity||!i.city?'':' · '+i.city)+' · v6.1');}
+  function condLine(){var i=state.inp,c=state.r.calc||{},tk=i.timeKind||(i.timeKnown?'exact':'unknown');var tt=tk==='exact'?p2(i.h)+':'+p2(i.mi):tk==='branch'?(['새벽 0~1시','새벽 1~3시','새벽 3~5시','오전 5~7시','오전 7~9시','오전 9~11시','오전 11~오후 1시','오후 1~3시','오후 3~5시','오후 5~7시','오후 7~9시','오후 9~11시','밤 11시~자정'][i.branch]||'시간대'):'시간 모름'+(i.pick?'(후보 선택)':'');return esc((i.gender==='M'?'남성':i.gender==='F'?'여성':'성별 없음')+' · '+(i.cal==='solar'?'양력':i.cal==='lunar'?'음력':'음력 윤달')+' '+i.y+'.'+i.m+'.'+i.d+' · '+tt+' · '+((c.mode||i.timeMode)==='std'?'표준시':(c.mode||i.timeMode)==='mean'?'지역 보정':'진태양시')+(i.noCity||!i.city?'':' · '+i.city)+' · v6.2');}
   function meCard(r){
     var d=TX.day[r.dg],e=GW[r.dg],nm=esc(state.inp.name||'나'),EN=['나무','불','흙','쇠','물'],EC=['#2FA58F','#E8513F','#F2B634','#ECE9E0','#6C7BC0'];
     var yz=r.p[0].z,mIdx=(r.p[1].z-2+12)%12;
@@ -2429,7 +2429,7 @@ if (typeof module !== 'undefined') module.exports = TX;
   function tSum() {
     var r = state.r, d = TX.day[r.dg], tg = topGroups(r), Y = state.year, sg = SJ.yearGZ(Y), sf = SJ.flow(r, sg[0], sg[1]), cd = curDae(r, Y);
     var one = d.t + '이(가) ' + season(r.p[1].z) + '(' + ZK[r.p[1].z] + '월)에 태어난 <b>' + r.strength + '</b> 사주 — 억부 관점 참고 오행은 <b>' + (r.yongE === null ? '미확정' : wxN(r.yongE)) + '</b>입니다.';
-    var easyPersonal = '<div class="easy-intro easy-personal"'+(easyOn?'':' hidden')+'><b>🌱 내 결과를 쉽게 읽으면</b><p>태어난 날의 윗글자는 <b>'+esc(d.t)+'</b>입니다. 전통 명리학에서는 이것을 나를 나타내는 상징으로 봅니다.</p><p>이 프로그램의 계산에서는 <b>'+r.strength+'</b>으로 분류했어요. 성격이나 몸의 힘이 세다는 뜻은 아닙니다.</p><p>이 분류는 글자의 관계를 계산한 참고값이에요. 실제 나의 능력이나 미래를 재는 점수는 아니에요.</p><p>내 경험과 비교해 보세요. 이런 설명이 실제 나에게도 해당하나요?</p></div>';
+    var easyPersonal = '<div class="easy-intro easy-personal"'+(easyOn?'':' hidden')+'><b>🌱 내 결과를 쉽게 읽으면</b><p>태어난 날의 윗글자는 <b>'+esc(d.t)+'</b>입니다. 전통 명리학에서는 이것을 나를 나타내는 상징으로 봅니다.</p><p>이 프로그램의 계산에서는 <b>'+r.strength+'</b>'+(r.strength==='중화'?'로':'으로')+' 분류했어요. 성격이나 몸의 힘이 세다는 뜻은 아닙니다.</p><p>이 분류는 글자의 관계를 계산한 참고값이에요. 실제 나의 능력이나 미래를 재는 점수는 아니에요.</p><p>내 경험과 비교해 보세요. 이런 설명이 실제 나에게도 해당하나요?</p></div>';
     var five = [
       ['🧭 기본 성향', d.core.split('.')[0] + '. 여기에 <b>' + tg[0] + '</b> 기운이 가장 두드러져 ' + TX.ss[pickSS(r, tg[0])].me + '이(가) 강점입니다.'],
       ['🗓️ 현재 대운', cd ? cd.age + '세~ ' + gzTxt(cd.g, cd.z) + ' 대운 · ' + TX.ss[SJ.ss(r.dg, cd.g)].k + ' → ' + TX.ss[SJ.ss(r.dg, SJ.zmain(cd.z))].k + ' 흐름 ' + tagB(SJ.flow(r, cd.g, cd.z).tag) : '성별을 선택하면 대운을 계산합니다.'],
@@ -2692,7 +2692,7 @@ if (typeof module !== 'undefined') module.exports = TX;
   function v6Be(w){return jp(w,'이')==='이'?'이에요.':'예요.';}
   function v6Who(c,x){
     if(x.qTarget&&x.qTarget!=='self')return {child:'자녀',spouse:'배우자',other:'그 사람'}[x.qTarget];
-    var m=c.match(/(아들|딸|자녀|아이|손주|손자|손녀|남편|아내|배우자|와이프|어머니|아버지|엄마|아빠|부모님|부모|동생|오빠|누나|언니|가족)(의|이|가|은|는|도)?(?=\s|$)/);
+    var m=c.match(/(아들|딸|자녀|아이|손주|손자|손녀|남편|아내|배우자|와이프|어머니|아버지|엄마|아빠|부모님|부모|동생|오빠|누나|언니|가족)(의|이|가|은|는|도)?(?=\s|$|건강|진로|취업|승진|직장|학업|공부|시험|재물|금전|결혼|연애|운(?:세)?(?:\s|$))/);
     return m?m[1]:'';
   }
   function v6Ask(r,Y,x){
@@ -2705,6 +2705,7 @@ if (typeof module !== 'undefined') module.exports = TX;
       if(ids.indexOf('study')>=0&&ids.indexOf('job')>=0&&!/취업|채용|입사|면접|구직/.test(c))ids.splice(ids.indexOf('job'),1);
       if(ids.indexOf('career')>=0&&ids.indexOf('job')>=0)ids.splice(ids.indexOf('job'),1);
       if(!ids.length&&who&&/관계|사이|지내/.test(c))ids=['people'];
+      if(!ids.length&&/운세|총운|신년운|한\s*해|전체\s*흐름/.test(c))ids=['overall'];
       ids.forEach(function(id){if(!items.some(function(o){return o.id===id&&o.who===who;}))items.push({id:id,who:who,y:questionYear(c,x,questionYear(q,x,Y))});});
     });
     if(!items.length)items.push({id:forced||'overall',who:v6Who(q,x),y:questionYear(q,x,Y)});
